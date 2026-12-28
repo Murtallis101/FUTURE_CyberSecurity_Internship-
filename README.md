@@ -4,8 +4,10 @@ This repository documents my work for the Future Interns — Cyber Security Inte
 •	Intern: Murtallis Marcus Roux
 •	Track Code: CS (Cyber Security)
 •	Repository: Murtallis101/FUTURE_CyberSecurity_Internship-
+
 Task 1 — Vulnerability Assessment Report (FUTURE_CS_01)
 Read-only vulnerability assessment for Mediroza General Hospital (medirozahospital.com, 199.188.201.16), combining the full technical/business-friendly report, Canva executive deck, submission brief, and cross-referenced lab evidence.
+
 •	Submission Brief: FUTURE_CS_01/Task_1_Submission_Brief.html
 •	Task 1 README: FUTURE_CS_01/README.md
 •	Full Report PDF: FUTURE_CS_01/reports/Future Interns Task 1 — Vulnerability Assessment Report.pdf
