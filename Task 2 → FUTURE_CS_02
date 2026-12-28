@@ -1,0 +1,56 @@
+FUTURE_CyberSecurity_Internship-  |  GitHub README Section
+
+Task 2: Phishing and Email Detection & Awareness System (FUTURE_CS_02) 
+•  Prepared by Murtallis Marcus Roux
+
+This Word document provides a copy-pasteable GitHub README section for https://github.com/Murtallis101/FUTURE_CyberSecurity_Internship-, paired with KPI summary cards, module visuals, and a quick-reference table.
+2,960
+Weekly Attacks / Org
+(Africa, Q2 2024)	+37%
+Year-over-Year Surge
+Across the Continent	13 Slides
+Awareness Module
+& Quiz Checks	2 APTs
+Regional Case Studies
+(SideWinder & Muddy Water)
+
+1. Copy-Pasteable Markdown for README.md
+## Task 2: Phishing and Email Detection & Awareness System (`FUTURE_CS_02`)
+
+**Deliverable:** `Task_2_CS_02 Phishing Email Detection and Awareness System.pdf` (13-slide awareness module)  
+**Repository:** [FUTURE_CyberSecurity_Internship-](https://github.com/Murtallis101/FUTURE_CyberSecurity_Internship-)  
+**Author:** Murtallis Marcus Roux (Future Interns — Cyber Security, 2026)
+
+### Overview
+A practical, human-focused phishing awareness and email-detection module designed to help organizations recognize social engineering, inspect suspicious links and domains, and reduce initial-access risk.
+
+### Key Threat Metrics (Africa Context)
+- **2,960** weekly cyberattacks per organization (Q2 2024)
+- **37%** year-over-year increase across the continent
+
+### Core Module Coverage
+- **Phishing in the APT Lifecycle:** Reconnaissance -> Initial Compromise -> Foothold (e.g., StealerBot) -> Exfiltration.
+- **Email & Website Red Flags:** Urgent deadlines, sender/display-name mismatches, unexpected Office attachments, domain mimicry, missing HTTPS, and cloned branding.
+- **Social Engineering Tactics:** Fake job adverts, geopolitical lures, weaponized cloud tools, and supply-chain trust abuse.
+- **Regional Case Studies:** **SideWinder APT** (maritime, telecoms, nuclear energy; domain mimicry & StealerBot) and **Muddy Water APT** (government & energy; legitimate remote cloud apps).
+- **Interactive Checks:** *Quiz 1* (IT Support attachment verification) and *Quiz 2* (domain mimicry identification, e.g., `portal-academy0fyork-login.net`).
+
+### Recommended Controls
+- Verify unusual requests out-of-band (phone/known directory).
+- Enforce EDR, email authentication (SPF/DKIM/DMARC), and least-privilege vendor access.
+- Run recurring, scenario-based phishing awareness training.
+
+2. Visual Module Snapshot
+ 	 
+Slide 1 — Module Cover	Slide 2 — Africa Threat Surge (2,960/wk, +37% YoY)
+ 	 
+Slide 4 — APT Lifecycle Mapping	Slide 8 — Regional APT Case Studies
+ 	 
+Slide 9 — Quiz 1: Spot the Phishing Email	Slide 10 — Quiz 2: Domain Mimicry Check
+3. Quick Reference Table for Repository Documentation
+Section	Focus Area	Actionable Takeaway
+Threat Metrics	Africa cyberattack volume	Highlight 2,960 weekly attacks & 37% YoY rise in executive briefs.
+Red Flags	Headers, links & attachments	Inspect sender domains, avoid unexpected macros, hover-check URLs.
+APT Case Studies	SideWinder & Muddy Water	Map lures to espionage vectors and cloud-tool abuse.
+Safeguards	Verification & EDR	Use out-of-band confirmation, MFA/EDR, and recurring drills.
+
