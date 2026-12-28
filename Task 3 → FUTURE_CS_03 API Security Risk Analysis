@@ -177,18 +177,7 @@ Instead of treating API security as a checklist of scanner alerts, I framed the 
 - Agency / context: Mock SaaS API security audit workflow for Future Interns
 - What improved efficiency: Pairing a 4-request read-only Postman collection with a severity-to-remediation matrix (auth & BOLA/IDOR first, payload trimming second, throttling & headers third) so engineering leads know what to fix in week one vs. month two.
 
-Repo & report: [Add your GitHub link]
+Repo & report: https://github.com/Murtallis101/FUTURE_CyberSecurity_Internship-/tree/main
 Tagging @Future Interns
-
 #AppSec #APISecurity #CyberSecurity #SaaS #FutureInterns
 
-
-6. Submission Checklist
-
-[ ] Export the open API Security Risk Analysis Report to PDF and save it as report/API_Security_Risk_Analysis_Report.pdf.
-
-[ ] Commit README.md, postman/JSONPlaceholder_ReadOnly_Collection.json, and docs/LINKEDIN_SHOWCASE.md.
-
-[ ] Capture and commit 01_get_users_200.png, 02_get_posts_1_headers.png, and 03_get_comments_response.png under screenshots/.
-
-[ ] Publish the LinkedIn post with your repository link and tag Future Interns.
