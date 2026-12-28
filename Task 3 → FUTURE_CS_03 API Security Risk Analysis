@@ -1,0 +1,194 @@
+Final Deliverable — Future Interns Cyber Security Task 3 (2026)
+
+Prepared by: Murtallis Marcus Roux
+
+Date: December 28, 2026
+
+Target API: JSONPlaceholder (https://jsonplaceholder.typicode.com)
+
+Assessment Mode: Read-only, non-intrusive API Security Risk Analysis
+
+1. Repository Structure
+
+api-security-risk-analysis-jsonplaceholder/
+├── README.md
+├── report/
+│   └── API_Security_Risk_Analysis_Report.pdf
+├── postman/
+│   └── JSONPlaceholder_ReadOnly_Collection.json
+├── screenshots/
+│   ├── 01_get_users_200.png
+│   ├── 02_get_posts_1_headers.png
+│   └── 03_get_comments_response.png
+└── docs/
+    └── LINKEDIN_SHOWCASE.md
+
+
+2. README.md
+
+# API Security Risk Analysis — JSONPlaceholder (Read-Only)
+
+**Author:** Murtallis Marcus Roux  
+**Program:** Future Interns — Cyber Security Task 3 (2026)  
+**Date:** December 28, 2026  
+
+## Overview
+
+This repository contains a non-intrusive, read-only **API Security Risk Analysis** of [JSONPlaceholder](https://jsonplaceholder.typicode.com), a public mock REST API built for demos and prototyping. The goal is to think like a SaaS security consultant: inspect how endpoints behave, map design risks to the OWASP API Security Top 10, translate impact into business terms, and recommend practical fixes.
+
+## Scope & Ethics
+
+* **Allowed:** Read-only `GET` requests against public demo endpoints (`/users`, `/posts`, `/posts/{id}`, `/comments`, `/todos`), header and payload inspection, and documentation-based threat modeling.
+* **Not Allowed:** Exploitation, authentication bypass attempts, destructive writes, flooding/DoS testing, or touching private/production APIs.
+
+## Tools Used
+
+* **Postman** (read-only collection, status/header/body checks)
+* **Browser DevTools** (Network inspection)
+* **Markdown / PDF Report** (`report/API_Security_Risk_Analysis_Report.pdf`)
+
+## Methodology
+
+1. Selected a safe public test API and inventoried core endpoints.
+2. Ran `GET` calls and reviewed HTTP status codes, headers, and JSON fields.
+3. Evaluated authentication posture, object-level authorization assumptions, over-fetching, throttling signals, and input/error handling.
+4. Scored findings (**Low / Medium / High**) and prioritized remediation by business risk.
+
+## Summary of Findings
+
+| ID | Risk | Severity | Primary Fix |
+| :--- | :--- | :--- | :--- |
+| API-01 | Open / unauthenticated endpoints | High | Enforce OAuth 2.0 / OIDC / JWT at the gateway |
+| API-02 | Predictable IDs & BOLA/IDOR exposure | High | Server-side ownership & tenant checks + `403` tests |
+| API-03 | Excessive data exposure | High | Explicit DTOs / field allow-lists |
+| API-04 | Missing rate limiting signals | Medium | Gateway quotas, `429` + `Retry-After`, alerts |
+| API-05 | Token & header hygiene | Medium | Strict CORS, `Cache-Control: no-store`, TLS |
+| API-06 | Input validation & error boundaries | Low–Medium | Schema validation, generic client errors |
+
+## Contents
+
+* `report/API_Security_Risk_Analysis_Report.pdf` — Client-facing assessment report
+* `postman/JSONPlaceholder_ReadOnly_Collection.json` — Importable read-only Postman collection
+* `screenshots/` — Request, header, and response captures
+* `docs/LINKEDIN_SHOWCASE.md` — Draft post and dashboard framing for LinkedIn
+
+
+3. Client-Facing Report (Humanized Summary)
+
+Executive Summary
+
+When a SaaS product feels fast and seamless, it is usually because its APIs are doing quiet, heavy lifting in the background. That convenience comes with a trade-off: every endpoint you expose is a door someone can knock on.
+
+This report walks through a read-only security risk review of JSONPlaceholder (https://jsonplaceholder.typicode.com), a public mock REST API built for demos and prototyping. Nothing was exploited, no authentication was bypassed, and no load or denial-of-service tests were run.
+
+Key Findings & Remediation
+
+API-01 — Open / Unauthenticated Endpoints (High): Core routes answer GET calls without credentials. Fix by enforcing OAuth 2.0 / OIDC / JWT at the API gateway with fail-closed defaults on private routes.
+
+API-02 — Predictable IDs & Authorization Boundaries (High): Sequential paths (/posts/1, /users/1) imply no contract-level ownership check. Fix with server-side tenant/owner verification and automated 403 Forbidden tests.
+
+API-03 — Excessive Data Exposure (High): Broad objects can ship contact, location, or relational fields beyond UI needs. Fix with explicit DTOs, allow-listed serializers, and PR schema checks.
+
+API-04 — Missing Rate Limiting & Quota Guardrails (Medium): No visible throttling signals in typical mock responses. Fix with gateway quotas, pagination caps, 429 + Retry-After, and spike alerts.
+
+API-05 — Token & Header Hygiene (Medium): Without real auth flows, cache and CORS defaults are easy to leave loose. Fix with TLS 1.2+/HSTS, Cache-Control: no-store on private responses, strict CORS origins, and JWT claim validation.
+
+API-06 — Input Validation & Error Boundaries (Low–Medium): Path and query parameters need strict type/range checks and generic client error payloads.
+
+Rollout Plan
+
+Days 1–14: Gate private routes, add BOLA/tenant checks, and build 403 regression tests.
+
+Days 15–30: Trim DTOs, enable gateway rate limiting, and monitor 429 responses.
+
+Days 31–60: Tighten CORS/cache headers, standardize error shapes, and add API checks to CI.
+
+4. postman/JSONPlaceholder_ReadOnly_Collection.json
+
+{
+  "info": {
+    "name": "JSONPlaceholder - Read-Only Security Review",
+    "description": "Non-intrusive GET requests for Future Interns Task 3 (2026) API Security Risk Analysis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Users Directory",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": ["jsonplaceholder", "typicode", "com"],
+          "path": ["users"]
+        }
+      }
+    },
+    {
+      "name": "GET Single Post (ID Check)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": ["jsonplaceholder", "typicode", "com"],
+          "path": ["posts", "1"]
+        }
+      }
+    },
+    {
+      "name": "GET Comments Collection",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/comments?postId=1",
+          "protocol": "https",
+          "host": ["jsonplaceholder", "typicode", "com"],
+          "path": ["comments"],
+          "query": [{ "key": "postId", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "GET Todos List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos",
+          "protocol": "https",
+          "host": ["jsonplaceholder", "typicode", "com"],
+          "path": ["todos"]
+        }
+      }
+    }
+  ]
+}
+
+
+5. docs/LINKEDIN_SHOWCASE.md
+
+Finished Task 3 for Future Interns: a read-only API Security Risk Analysis on JSONPlaceholder.
+
+Instead of treating API security as a checklist of scanner alerts, I framed the review the way a SaaS security consultant would for a client:
+- Agency / context: Mock SaaS API security audit workflow for Future Interns
+- What improved efficiency: Pairing a 4-request read-only Postman collection with a severity-to-remediation matrix (auth & BOLA/IDOR first, payload trimming second, throttling & headers third) so engineering leads know what to fix in week one vs. month two.
+
+Repo & report: [Add your GitHub link]
+Tagging @Future Interns
+
+#AppSec #APISecurity #CyberSecurity #SaaS #FutureInterns
+
+
+6. Submission Checklist
+
+[ ] Export the open API Security Risk Analysis Report to PDF and save it as report/API_Security_Risk_Analysis_Report.pdf.
+
+[ ] Commit README.md, postman/JSONPlaceholder_ReadOnly_Collection.json, and docs/LINKEDIN_SHOWCASE.md.
+
+[ ] Capture and commit 01_get_users_200.png, 02_get_posts_1_headers.png, and 03_get_comments_response.png under screenshots/.
+
+[ ] Publish the LinkedIn post with your repository link and tag Future Interns.
